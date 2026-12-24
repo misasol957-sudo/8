@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Super Sprint — браузерная аркадная платформер-игра в стиле Mario. Беги, прыгай, собирай монеты и крафти усиления.">
+  <title>Super Sprint — Аркадный платформер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="cloud c3"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">★</span>
+        <div class="brand-text">
+          <span class="brand-title">SUPER SPRINT</span>
+          <span class="brand-sub">аркадный платформер</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="chip-btn" id="btnMute" type="button" aria-pressed="false" title="Вкл/выкл звук">
+          <span id="muteLabel">Звук: вкл</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= START SCREEN ================= -->
+    <section class="screen screen-start active" id="screenStart">
+      <div class="start-grid">
+        <div class="hero-panel">
+          <p class="eyebrow">Платформенная аркада</p>
+          <h1 class="game-title">
+            <span class="title-small">СУПЕР</span>
+            <span class="title-big">СПРИНТ</span>
+          </h1>
+          <p class="lead">
+            Бегите по платформам, прыгайте на врагов, собирайте монеты и ингредиенты.
+            Крафтите зелья и усиления, чтобы пройти уровень и побить рекорд.
+          </p>
+
+          <div class="info-card">
+            <h2 class="card-title">Управление</h2>
+            <ul class="rules-list">
+              <li><span class="rule-key">← → / A D</span><span>Движение</span></li>
+              <li><span class="rule-key">Пробел / ↑ / W</span><span>Прыжок</span></li>
+              <li><span class="rule-key">E</span><span>Открыть/закрыть инвентарь и крафт</span></li>
+              <li><span class="rule-key">1-4</span><span>Быстро использовать предмет/крафт в слоте крафта</span></li>
+              <li><span class="rule-key">Esc / P</span><span>Пауза</span></li>
+            </ul>
+            <p class="mobile-note">На телефоне: виртуальные кнопки слева/справа и прыжок. Инвентарь и крафт — по кнопкам на экране.</p>
+          </div>
+
+          <div class="info-card">
+            <h2 class="card-title">Крафт и баффы</h2>
+            <ul class="craft-hint-list">
+              <li><span class="hint-recipe">Трава + Трава</span><span>Зелье лечения (+1 жизнь)</span></li>
+              <li><span class="hint-recipe">Кристалл + Трава</span><span>Щит (10 сек)</span></li>
+              <li><span class="hint-recipe">Гриб + Кристалл</span><span>Скорость (8 сек)</span></li>
+              <li><span class="hint-recipe">Гриб + Трава</span><span>Двойные очки (12 сек)</span></li>
+              <li><span class="hint-recipe">Гриб + Гриб</span><span>Двойной урон (10 сек)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="start-side">
+          <div class="panel">
+            <h2 class="card-title">Сложность</h2>
+            <div class="difficulty-list" id="difficultyList">
+              <label class="difficulty-item">
+                <input type="radio" name="difficulty" value="easy">
+                <span class="difficulty-ui">
+                  <span class="difficulty-head"><span class="difficulty-name">Лёгкая</span><span class="difficulty-tag tag-easy">EASY</span></span>
+                  <span class="difficulty-desc">5 жизней, меньше врагов, больше времени.</span>
+                </span>
+              </label>
+              <label class="difficulty-item">
+                <input type="radio" name="difficulty" value="normal" checked>
+                <span class="difficulty-ui">
+                  <span class="difficulty-head"><span class="difficulty-name">Нормальная</span><span class="difficulty-tag tag-normal">NORMAL</span></span>
+                  <span class="difficulty-desc">3 жизни, баланс скорости и врагов.</span>
+                </span>
+              </label>
+              <label class="difficulty-item">
+                <input type="radio" name="difficulty" value="hard">
+                <span class="difficulty-ui">
+                  <span class="difficulty-head"><span class="difficulty-name">Сложная</span><span class="difficulty-tag tag-hard">HARD</span></span>
+                  <span class="difficulty-desc">2 жизни, быстрые враги, мало времени.</span>
+                </span>
+              </label>
+            </div>
+
+            <button class="btn-primary" id="btnStart" type="button">Начать игру</button>
+
+            <div class="audio-settings">
+              <h3 class="settings-title">Звук</h3>
+              <label class="slider-row">
+                <span>Музыка</span>
+                <input type="range" id="musicVolume" min="0" max="100" value="45">
+                <span class="slider-val" id="musicVolumeVal">45%</span>
+              </label>
+              <label class="slider-row">
+                <span>Эффекты</span>
+                <input type="range" id="sfxVolume" min="0" max="100" value="70">
+                <span class="slider-val" id="sfxVolumeVal">70%</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="card-title">Таблица рекордов</h2>
+              <span class="panel-sub">Топ-5</span>
+            </div>
+            <ol class="records-list" id="recordsStart"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME SCREEN ================= -->
+    <section class="screen screen-game" id="screenGame">
+      <div class="hud">
+        <div class="hud-group">
+          <div class="hud-pill"><span class="hud-label">Счёт</span><span class="hud-value" id="hudScore">0</span></div>
+          <div class="hud-pill"><span class="hud-label">Рекорд</span><span class="hud-value accent" id="hudBest">0</span></div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-pill"><span class="hud-label">Жизни</span><span class="hud-value lives" id="hudLives">❤❤❤</span></div>
+          <div class="hud-pill"><span class="hud-label">Уровень</span><span class="hud-value" id="hudLevel">1</span></div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-pill"><span class="hud-label">Время</span><span class="hud-value" id="hudTime">0:00</span></div>
+          <div class="hud-pill buffs-pill">
+            <span class="hud-label">Баффы</span>
+            <span class="hud-value buffs-value" id="hudBuffs">—</span>
+          </div>
+        </div>
+        <div class="hud-group hud-group-actions">
+          <button class="btn-secondary btn-small" id="btnInventory" type="button">Инвентарь (E)</button>
+          <button class="btn-secondary btn-small" id="btnPause" type="button">Пауза</button>
+        </div>
+      </div>
+
+      <div class="game-stage-wrap">
+        <div class="game-stage" id="gameStage">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="Игровое поле платформера" role="img"></canvas>
+
+          <!-- Pause overlay -->
+          <div class="overlay" id="pauseOverlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker">Пауза</p>
+              <h2 class="overlay-title">ИГРА НА ПАУЗЕ</h2>
+              <p class="overlay-text">Можно перевести дух, проверить инвентарь и вернуться в бой.</p>
+              <div class="overlay-actions">
+                <button class="btn-primary" id="btnResume" type="button">Продолжить</button>
+                <button class="btn-secondary" id="btnRestart" type="button">Начать заново</button>
+                <button class="btn-ghost" id="btnToMenu" type="button">В меню</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory/Craft overlay -->
+          <div class="overlay" id="inventoryOverlay">
+            <div class="overlay-card overlay-card-wide">
+              <p class="overlay-kicker">Инвентарь и крафт</p>
+              <h2 class="overlay-title overlay-title-sm">РЮКЗАК</h2>
+              <p class="overlay-text overlay-text-sm">Выберите 2 слота с ингредиентами и нажмите «Скрафтить». Клик по готовому баффу применяет его.</p>
+
+              <div class="inventory-layout">
+                <div class="inventory-block">
+                  <h3 class="inv-title">Инвентарь (слоты)</h3>
+                  <div class="inventory-grid" id="inventoryGrid"></div>
+                  <p class="inv-hint">Предметы: гриб, кристалл, трава. Подбирайте их на уровне.</p>
+                </div>
+                <div class="inventory-block">
+                  <h3 class="inv-title">Крафт</h3>
+                  <div class="craft-slots">
+                    <div class="craft-slot" id="craftSlotA"><span class="craft-slot-label">Слот A</span><span class="craft-slot-value" id="craftSlotAVal">—</span></div>
+                    <div class="craft-plus">+</div>
+                    <div class="craft-slot" id="craftSlotB"><span class="craft-slot-label">Слот B</span><span class="craft-slot-value" id="craftSlotBVal">—</span></div>
+                  </div>
+                  <div class="craft-actions">
+                    <button class="btn-primary btn-small" id="btnCraft" type="button">Скрафтить</button>
+                    <button class="btn-secondary btn-small" id="btnCraftClear" type="button">Очистить</button>
+                  </div>
+                  <p class="craft-result" id="craftResult" aria-live="polite"></p>
+
+                  <h3 class="inv-title inv-title-mt">Быстрое применение</h3>
+                  <div class="quick-buffs" id="quickBuffs">
+                    <button class="quick-buff" data-use="speed" type="button"><span class="qb-name">Скорость</span><span class="qb-count" id="qbSpeed">0</span></button>
+                    <button class="quick-buff" data-use="shield" type="button"><span class="qb-name">Щит</span><span class="qb-count" id="qbShield">0</span></button>
+                    <button class="quick-buff" data-use="doubleScore" type="button"><span class="qb-name">x2 очки</span><span class="qb-count" id="qbDouble">0</span></button>
+                    <button class="quick-buff" data-use="power" type="button"><span class="qb-name">Двойной урон</span><span class="qb-count" id="qbPower">0</span></button>
+                    <button class="quick-buff" data-use="heal" type="button"><span class="qb-name">Лечение</span><span class="qb-count" id="qbHeal">0</span></button>
+                  </div>
+                  <p class="inv-hint">Скрафченные расходники хранятся здесь и применяются по клику (или клавиши 1–5).</p>
+                </div>
+              </div>
+
+              <div class="overlay-actions overlay-actions-row">
+                <button class="btn-secondary" id="btnCloseInventory" type="button">Закрыть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile controls -->
+      <div class="mobile-controls" id="mobileControls" aria-label="Мобильное управление">
+        <div class="mobile-left">
+          <button class="touch-btn touch-btn-dir" id="touchLeft" type="button" aria-label="Влево">◀</button>
+          <button class="touch-btn touch-btn-dir" id="touchRight" type="button" aria-label="Вправо">▶</button>
+        </div>
+        <div class="mobile-middle">
+          <button class="touch-btn touch-btn-action" id="touchInv" type="button" aria-label="Инвентарь">🎒</button>
+        </div>
+        <div class="mobile-right">
+          <button class="touch-btn touch-btn-jump" id="touchJump" type="button" aria-label="Прыжок">JUMP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME OVER / WIN SCREEN ================= -->
+    <section class="screen screen-over" id="screenOver">
+      <div class="over-grid">
+        <div class="panel over-panel">
+          <p class="overlay-kicker" id="overKicker">Результат</p>
+          <h2 class="over-title" id="overTitle">ИГРА ОКОНЧЕНА</h2>
+          <p class="over-text" id="overText">Попробуйте ещё раз!</p>
+
+          <div class="result-grid">
+            <div class="result-box"><span class="result-label">Счёт</span><span class="result-value" id="overScore">0</span></div>
+            <div class="result-box"><span class="result-label">Рекорд</span><span class="result-value accent" id="overBest">0</span></div>
+            <div class="result-box"><span class="result-label">Уровень</span><span class="result-value" id="overLevel">1</span></div>
+            <div class="result-box"><span class="result-label">Время</span><span class="result-value" id="overTime">0:00</span></div>
+          </div>
+
+          <div class="new-record" id="newRecordBanner">★ Новый рекорд!</div>
+
+          <div class="overlay-actions">
+            <button class="btn-primary" id="btnPlayAgain" type="button">Играть снова</button>
+            <button class="btn-secondary" id="btnOverMenu" type="button">В меню</button>
+          </div>
+        </div>
+
+        <div class="panel over-panel">
+          <div class="panel-head">
+            <h2 class="card-title">Таблица рекордов</h2>
+            <span class="panel-sub">Топ-5</span>
+          </div>
+          <ol class="records-list" id="recordsOver"></ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Super Sprint</span>
+      <span class="dot">•</span>
+      <span>HTML5 Canvas + JS</span>
+      <span class="dot">•</span>
+      <span>Клавиатура + мобильные кнопки</span>
+    </footer>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
